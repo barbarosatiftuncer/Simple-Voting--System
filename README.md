@@ -1,25 +1,49 @@
-# Simple-Voting--System
-A hardware-based simple voting system designed using 3-to-8 decoders (74HC138) and logic gates without memory elements.
-# Simple Voting System 🗳️
+# Simple Voting System
 
-## About the Project
-This project is a hardware-based four-input simple voting system. It was designed as part of the EEE205 Logic Design LaboratoryThe circuit determines specific voting outcomes using purely combinational logic, without the use of memory elements. Two 3-to-8 decoders process the inputs to generate signals for the conditions.
+A four-input voting circuit built from two 3-to-8 decoders and logic gates. It is purely combinational: no memory elements and no microcontroller.
 
-## Hardware Components (BOM)
-The system was implemented and tested on a breadboard. The following components were required:
-* IC 74HC138 (3-to-8 Decoder) 
-* IC 7432 (OR Gate) 
-* IC 7404 (NOT Gate) 
-* LEDs (to visually represent winning and tie conditions) 
-* Switches and Connecting Wires 
+*EEE205 Logic Design Laboratory project, Izmir Katip Celebi University, January 2025.*
 
-## System Logic
-The system processes 4 binary inputs (A, B, C, D) representing the participants' votes.
-* **Win Condition:** If three or more participants vote, the WIN LED activates.
-* **Tie Condition:** If exactly two participants vote, the TIE LED activates.
-* **Other Combinations:** Scenarios with zero or one vote result in no LED activation.
+| Win (3–4 votes) | Tie (2 votes) | Loss (0–1 votes) |
+|:---:|:---:|:---:|
+| ![Green LED lit on the breadboard](docs/images/breadboard-win.jpg) | ![Yellow LED lit on the breadboard](docs/images/breadboard-tie.jpg) | ![Red LED lit on the breadboard](docs/images/breadboard-loss.jpg) |
 
-## Implementation & Testing
-* Theoretical Design:** K-Maps and Boolean algebra were utilized to derive the minimized expressions for Win, Tie, and Lose conditions.
-* Simulation:** The logic circuit was simulated and verified visually.
-* Hardware:** The final design was wired on a breadboard, and all possible input combinations were tested to verify the truth table.
+## How it works
+
+Each participant's vote is one binary input (A, B, C, D). Exactly one LED lights for every input combination:
+
+| Votes | Result | Boolean expression |
+|:---:|:---:|---|
+| 3 or 4 | **Win** | `BCD + ABD + ABC + ACD` |
+| 2 | **Tie** | `A'B'CD + A'BC'D + A'BCD' + ABC'D' + AB'C'D + AB'CD'` |
+| 0 or 1 | **Loss** | `A'B'D' + A'B'C' + B'C'D' + A'C'D'` |
+
+1. A, B and C drive the select inputs of both 74HC138 decoders.
+2. D enables one decoder and, through an inverter, disables the other. Together they act as a 4-to-16 decoder.
+3. The decoder outputs are active-low, so each one is inverted.
+4. OR gates combine the outputs that belong to Win, Tie and Loss.
+
+![Proteus schematic](docs/images/proteus-schematic.jpg)
+
+## Hardware
+
+- 2 × 74HC138 3-to-8 decoder
+- 7404 inverters
+- 7432 OR gates
+- LEDs with series resistors, switches, breadboard and jumper wires
+
+## Testing
+
+The circuit was simulated in Proteus, then built on a breadboard and checked against the full 16-row truth table.
+
+## Repository structure
+
+```
+docs/
+├── Simple_Voting_System_Report.pdf   Lab report: truth table, K-maps, photos
+└── images/                           Photos and schematic used in this README
+```
+
+## Team
+
+Barbaros Atıf Tunçer, Kemal Karabaş, Yahya Orçun Bilsel, Bekir Koç
